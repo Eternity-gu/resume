@@ -220,6 +220,23 @@ h2.title { font-size: clamp(24px, 3vw, 31px); letter-spacing: -.02em; }
   margin: 0 0 20px;
 }
 
+.hero-name {
+  letter-spacing: -.04em;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: -4px 0 26px;
+  letter-spacing: .01em;
+}
+
+.hero-meta .dot { color: var(--line-strong); }
+
 .name-slot {
   border-bottom: 3px dashed var(--line-strong);
   padding-bottom: 2px;
