@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简易待办任务管理器 · 项目详情</title>
+<meta name="description" content="基于双向链表、哈希表与大顶堆的纯 C 待办任务管理器，Win32 GDI 全自绘界面。">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='32' y='44' font-size='34' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-section="projects">
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">{ }</span>
+      <span>个人作品集</span>
+      <small>数据结构课程设计</small>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" data-nav="home">首页</a>
+      <a href="../index.html#projects" data-nav="projects">项目</a>
+      <a href="../index.html#stack">技术栈</a>
+      <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="project-hero">
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html">首页</a><span class="sep">/</span>
+      <a href="../index.html#projects">项目</a><span class="sep">/</span>
+      <span>简易待办任务管理器</span>
+    </div>
+    <span class="badge badge-gold">答辩项目</span>
+    <h1>简易待办任务管理器</h1>
+    <p class="lede">
+      一个纯 C 写的 Windows 桌面待办程序：双向链表管全部任务，哈希表管 ID 定位，大顶堆管“谁最紧急”，
+      界面由 GDI 逐像素自绘，不依赖 EasyX、Qt 或任何第三方图形库。
+    </p>
+    <div class="meta-table">
+      <div><div class="k">Role</div><div class="v">独立完成<br>数据结构 · 算法 · 界面</div></div>
+      <div><div class="k">Stack</div><div class="v">C99 · Win32 API · GDI</div></div>
+      <div><div class="k">Scale</div><div class="v">3,854 行 / 132 KB</div></div>
+      <div><div class="k">Term</div><div class="v">2026 秋 · 课程设计</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2 class="title">项目简介</h2>
+    <div class="prose" style="margin-top:18px">
+      <p>
+        选题要求是把课上学的线性结构与堆真正用起来，而不是套一个现成的控件库。程序的目标是：<strong>双击即用、无运行库依赖、界面能撑住答辩提问</strong>。
+        因此数据全部存在内存里，界面完全由 <code class="mono">WM_PAINT</code> 手绘，输入法、滚动、悬停、动画也都自己处理。
+      </p>
+      <p>
+        核心难点是“三套结构同时存在、数据只有一份”。任务实体只分配一次，双向链表持有全部结点并保证遍历与持久化顺序；
+        哈希表保存 ID 到指针的映射，做到 <strong>O(1)</strong> 定位；大顶堆里放的是未完成任务的指针副本，用每个任务自带的
+        <code class="mono">heapPos</code> 记录它在堆中的下标，修改优先级或截止日期时直接原位上浮 / 下沉，既不会破坏链表，也不需要重建堆。
+      </p>
+      <p class="note">答辩时最值得讲的一点：同一份任务对象被三个结构以不同方式索引，任何修改都必须同步维护三处不变量——这正是“数据结构选型”而不是“数据结构堆砌”的地方。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Screens</p>
+    <h2 class="title">界面预览</h2>
+    <div class="shots" style="margin-top:22px">
+      <figure class="shot">
+        <a href="../assets/img/todo-list.jpg" target="_blank"><img src="../assets/img/todo-list.jpg" alt="任务列表主界面"></a>
+        <figcaption><b>任务列表</b><span>四列筛选 + 完成进度</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/todo-dark.jpg" target="_blank"><img src="../assets/img/todo-dark.jpg" alt="深色主题"></a>
+        <figcaption><b>深色主题</b><span>整套配色统一切换</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/todo-subtask.jpg" target="_blank"><img src="../assets/img/todo-subtask.jpg" alt="父子任务折叠"></a>
+        <figcaption><b>父子任务折叠</b><span>子任务 ID 显示为 1.1 / 1.2</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/todo-filter.jpg" target="_blank"><img src="../assets/img/todo-filter.jpg" alt="按年月分级筛选"></a>
+        <figcaption><b>日期分级筛选</b><span>年 → 月两级菜单</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2 class="title">功能与实现</h2>
+    <div class="features" style="margin-top:22px">
+      <div class="feature">
+        <div class="num">01</div>
+        <h4>任务与子任务</h4>
+        <p>新增 / 编辑 / 删除 / 完成 / 撤销，支持两层父子任务、级联删除、批量操作与多级撤销重做。</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h4>六种视图排序</h4>
+        <p>紧急度（堆序）、截止日期、优先级、创建时间、标题、时间分组，排序只作用于顶层任务，子任务始终跟随父任务。</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h4>四列组合筛选</h4>
+        <p>状态、优先级、截止年月、标签四个条件可叠加；卡片头部把生效条件显示成可单独关闭的标签。</p>
+      </div>
+      <div class="feature">
+        <div class="num">04</div>
+        <h4>KMP 即时搜索</h4>
+        <p>标题 / 备注 / 标签边打边筛，先求 <span class="mono">fail[]</span> 前缀表再单趟扫描，长列表不卡顿，支持中文输入法。</p>
+      </div>
+      <div class="feature">
+        <div class="num">05</div>
+        <h4>重复任务</h4>
+        <p>每天 / 每周重复，标记完成后自动生成下一次待办，重复标签画在标题右侧不挤占排版。</p>
+      </div>
+      <div class="feature">
+        <div class="num">06</div>
+        <h4>界面细节</h4>
+        <p>整行悬停高亮、160 ms 淡入淡出折叠动画、浅色 / 深色双主题、空状态插画、全屏拉伸自适应。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Data Structures</p>
+    <h2 class="title">数据结构与算法</h2>
+    <table class="algo-table" style="margin-top:22px">
+      <thead>
+        <tr><th>结构</th><th>承担的角色</th><th>关键操作</th><th>复杂度</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="struct">双向链表 g_list</td>
+          <td>全量任务的唯一所有者，维护插入顺序，供遍历、绘制与快照持久化使用</td>
+          <td>头插 / 尾插 / 摘除结点</td>
+          <td class="cx">O(1)</td>
+        </tr>
+        <tr>
+          <td class="struct">哈希表 g_hash[1024]</td>
+          <td>ID → Task* 的索引，编辑、删除、跳转父任务时直接命中，不必扫链表</td>
+          <td>拉链法插入 / 查找 / 删除</td>
+          <td class="cx">O(1) 均摊</td>
+        </tr>
+        <tr>
+          <td class="struct">大顶堆 g_heap[]</td>
+          <td>只挂未完成任务的指针；比较键为（优先级，截止日期）。修改任务后借 heapPos 原位调整</td>
+          <td>push / pop / sift-up / sift-down</td>
+          <td class="cx">O(log n)</td>
+        </tr>
+        <tr>
+          <td class="struct">前缀表 fail[]</td>
+          <td>KMP 搜索，标题 / 备注 / 标签一次扫描完成匹配，避免逐字符回溯</td>
+          <td>建表 + 匹配</td>
+          <td class="cx">O(n + m)</td>
+        </tr>
+        <tr>
+          <td class="struct">撤销栈</td>
+          <td>记录删除与批量操作的逆向动作，支持 Ctrl+Z / Ctrl+Y</td>
+          <td>入栈 / 出栈重放</td>
+          <td class="cx">O(1)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-sm" id="source">
+  <div class="wrap">
+    <p class="eyebrow">Source Code</p>
+    <h2 class="title">源代码</h2>
+    <p class="section-desc">下面是完整源文件，可直接滚动阅读、复制或下载；所有代码均为本人手写。</p>
+
+    <div class="viewer" style="margin-top:22px">
+      <div class="viewer-bar">
+        <div class="tabs" id="tabs"></div>
+        <div class="viewer-actions">
+          <span class="loc" id="loc"></span>
+          <button type="button" id="copy-code">复制</button>
+          <a id="download" href="#" download>下载</a>
+          <a id="github-file" href="https://github.com/Eternity-gu/resume/blob/main/code/todo/todo_pro.c" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="code-shell">
+        <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+        <pre class="code"><code id="code">正在读取源代码…</code></pre>
+      </div>
+    </div>
+    <p class="viewer-note">
+      相关文档：<a class="link-quiet" href="https://github.com/Eternity-gu/resume/blob/main/code/todo/README.md" target="_blank" rel="noopener">README（功能清单、快捷键、实现说明）↗</a>
+    </p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Build</p>
+    <h2 class="title">编译与运行</h2>
+    <div class="cmd" style="margin-top:22px">
+      <code>gcc todo_pro.c -o todo_pro.exe -O2 -mwindows -lgdi32 -luser32 -limm32 -lmsimg32</code>
+      <button type="button" data-copy="gcc todo_pro.c -o todo_pro.exe -O2 -mwindows -lgdi32 -luser32 -limm32 -lmsimg32">复制</button>
+    </div>
+    <p class="subnote">Windows + MinGW-w64 下编译；<span class="mono">-limm32</span> 供中文输入法取字，<span class="mono">-lmsimg32</span> 供折叠与换肤的淡入淡出动画，缺一个都会链接失败。首次启动自带 10 条演示任务。</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="pager">
+      <a href="../index.html#projects"><div class="dir">← BACK</div><div class="name">返回项目列表</div></a>
+      <a class="right" href="topo.html"><div class="dir">NEXT →</div><div class="name">拓扑排序 · 关键路径可视化</div></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© <span data-year>2026</span> 数据结构课程设计 · 个人作品集</div>
+    <div><a href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub 仓库</a></div>
+  </div>
+</footer>
+
+<script>
+window.CODEVIEW_CONFIG = {
+  files: [
+    { name: 'todo_pro.c', path: '../code/todo/todo_pro.c', note: '主程序：数据结构 + GDI 界面' }
+  ]
+};
+</script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/code-viewer.js"></script>
+</body>
+</html>

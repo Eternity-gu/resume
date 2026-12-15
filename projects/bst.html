@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书籍借阅管理系统（AVL） · 项目详情</title>
+<meta name="description" content="以 AVL 平衡二叉搜索树为核心的书籍借阅管理系统，支持借还业务、树形可视化、文件持久化与数据层自测。">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='32' y='44' font-size='34' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-section="projects">
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">{ }</span>
+      <span>个人作品集</span>
+      <small>数据结构课程设计</small>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" data-nav="home">首页</a>
+      <a href="../index.html#projects" data-nav="projects">项目</a>
+      <a href="../index.html#stack">技术栈</a>
+      <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="project-hero">
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html">首页</a><span class="sep">/</span>
+      <a href="../index.html#projects">项目</a><span class="sep">/</span>
+      <span>书籍借阅管理系统</span>
+    </div>
+    <span class="badge badge-blue">树结构</span>
+    <h1>书籍借阅管理系统</h1>
+    <p class="lede">
+      用 AVL 平衡二叉搜索树组织馆藏：插入、删除时按四种情况旋转维持平衡，树高稳定在 O(log n)；
+      外面套一层借阅业务与文件持久化，再用 GDI 把整棵树画出来，结构是否失衡一眼可见。
+    </p>
+    <div class="meta-table">
+      <div><div class="k">Role</div><div class="v">独立完成<br>树结构 · 业务 · 界面</div></div>
+      <div><div class="k">Stack</div><div class="v">C11 · Win32 API · GDI</div></div>
+      <div><div class="k">Scale</div><div class="v">2,778 行 / 6 个文件</div></div>
+      <div><div class="k">Term</div><div class="v">2026 秋 · 课程设计</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2 class="title">项目简介</h2>
+    <div class="prose" style="margin-top:18px">
+      <p>
+        代码按三层拆开：<strong>数据层</strong>（<code class="mono">bst.c / bst.h</code>）只负责树本身，对外只暴露插入、删除、查找、统计与遍历；
+        <strong>持久化层</strong>（<code class="mono">storage.c / storage.h</code>）负责 <code class="mono">books.dat</code> 的读写与借阅记录；
+        <strong>界面层</strong>（<code class="mono">gui.c</code>）只调用前两层的接口。分层之后，算法可以用一个独立的自测程序验证，不必开窗口点按钮。
+      </p>
+      <p>
+        树结点保存书号、书名、作者、馆藏总数、已借出数与借阅人。书号作为关键字，插入与删除都按 AVL 规则回溯更新高度，
+        并处理 <strong>LL / RR / LR / RL</strong> 四种失衡：单旋转或双旋转之后，再刷新子树高度与结点计数。
+        删除分叶子、单孩子、双孩子三种情况，双孩子用右子树最小结点替换后继续向下调整平衡。
+      </p>
+      <p>
+        界面提供<strong>列表 / 树形结构 / 借阅记录</strong>三个视图。树形视图按层递归计算坐标，把每个结点画成圆圈并连线，
+        悬停结点可以高亮对应书本、点击可以回填到右侧表单；状态栏实时显示结点数、树高与累计旋转次数——旋转到底有没有发生、树有没有变矮，一目了然。
+      </p>
+      <p class="note">同一份源码用 <span class="mono">-DUSE_AVL=0</span> 可以编译出普通 BST 版本，用来对比树高与查找比较次数，报告里的实验数据就来自这两个版本的对照。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Screens</p>
+    <h2 class="title">界面预览</h2>
+    <div class="shots" style="margin-top:22px">
+      <figure class="shot">
+        <a href="../assets/img/bst-tree.jpg" target="_blank"><img src="../assets/img/bst-tree.jpg" alt="树形结构视图"></a>
+        <figcaption><b>树形结构视图</b><span>结点按层排布，状态栏显示树高与旋转次数</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/bst-list.jpg" target="_blank"><img src="../assets/img/bst-list.jpg" alt="列表视图"></a>
+        <figcaption><b>列表视图</b><span>中序遍历顺序，支持搜索与排序</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/bst-record.jpg" target="_blank"><img src="../assets/img/bst-record.jpg" alt="借阅记录"></a>
+        <figcaption><b>借阅记录</b><span>借出 / 归还流水</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2 class="title">功能与实现</h2>
+    <div class="features" style="margin-top:22px">
+      <div class="feature">
+        <div class="num">01</div>
+        <h4>馆藏维护</h4>
+        <p>按书号添加、删除、修改书籍信息，重复书号拒绝入库，删除时自动完成 AVL 再平衡。</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h4>借阅与归还</h4>
+        <p>校验可借数量、记录借阅人，归还后恢复库存；每次操作写入借阅记录，可随时查看流水。</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h4>多字段搜索</h4>
+        <p>按书号走树查找，按书名 / 作者 / 借阅人走中序遍历过滤，并显示本次查找的比较次数。</p>
+      </div>
+      <div class="feature">
+        <div class="num">04</div>
+        <h4>三种视图</h4>
+        <p>列表、树形结构、借阅记录三种视图切换；树形视图悬停高亮、点击回填表单。</p>
+      </div>
+      <div class="feature">
+        <div class="num">05</div>
+        <h4>撤销与导入导出</h4>
+        <p>删除、修改可撤销；支持 TXT 批量导入导出，数据存于 books.dat，重启不丢。</p>
+      </div>
+      <div class="feature">
+        <div class="num">06</div>
+        <h4>数据层自测</h4>
+        <p><span class="mono">test_core.c</span> 覆盖插入、查找、重复编号、删除、平衡与统计的自动化断言，结果逐条 PASS。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Data Structures</p>
+    <h2 class="title">数据结构与算法</h2>
+    <table class="algo-table" style="margin-top:22px">
+      <thead>
+        <tr><th>结构 / 算法</th><th>作用</th><th>复杂度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="struct">AVL 二叉搜索树</td><td>以书号为关键字组织馆藏，中序遍历即有序列表</td><td class="cx">查找 O(log n)</td></tr>
+        <tr><td class="struct">LL / RR 单旋转</td><td>外侧插入导致的失衡，一次旋转恢复平衡</td><td class="cx">O(1)</td></tr>
+        <tr><td class="struct">LR / RL 双旋转</td><td>内侧插入导致的失衡，先转孩子再转自己</td><td class="cx">O(1)</td></tr>
+        <tr><td class="struct">高度与平衡因子</td><td>回溯路径上刷新 height，用左右子树高度差判断是否失衡</td><td class="cx">O(log n)</td></tr>
+        <tr><td class="struct">删除再平衡</td><td>叶子 / 单孩子 / 双孩子三种情况，双孩子用后继替换后继续调整</td><td class="cx">O(log n)</td></tr>
+        <tr><td class="struct">中序遍历</td><td>列表视图与按书名检索的基础，回调方式遍历不破坏封装</td><td class="cx">O(n)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-sm" id="source">
+  <div class="wrap">
+    <p class="eyebrow">Source Code</p>
+    <h2 class="title">源代码</h2>
+    <p class="section-desc">数据层、持久化层、界面层与自测程序共 6 个文件，切换标签阅读。</p>
+
+    <div class="viewer" style="margin-top:22px">
+      <div class="viewer-bar">
+        <div class="tabs" id="tabs"></div>
+        <div class="viewer-actions">
+          <span class="loc" id="loc"></span>
+          <button type="button" id="copy-code">复制</button>
+          <a id="download" href="#" download>下载</a>
+          <a id="github-file" href="https://github.com/Eternity-gu/resume/blob/main/code/bst/bst.c" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="code-shell">
+        <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+        <pre class="code"><code id="code">正在读取源代码…</code></pre>
+      </div>
+    </div>
+    <p class="viewer-note">源码目录同时保留了 <span class="mono">build.bat</span>，可一键编译 AVL 版、普通 BST 对比版与自测程序。</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Build</p>
+    <h2 class="title">编译与运行</h2>
+    <div class="cmd" style="margin-top:22px">
+      <code>gcc -O2 -mwindows -municode bst.c storage.c gui.c -o BookBorrowSystem.exe -lgdi32 -luser32 -lcomdlg32 -lcomctl32</code>
+      <button type="button" data-copy="gcc -O2 -mwindows -municode bst.c storage.c gui.c -o BookBorrowSystem.exe -lgdi32 -luser32 -lcomdlg32 -lcomctl32">复制</button>
+    </div>
+    <div class="cmd" style="margin-top:10px">
+      <code>gcc -O2 test_core.c bst.c storage.c -o test_core.exe</code>
+      <button type="button" data-copy="gcc -O2 test_core.c bst.c storage.c -o test_core.exe">复制</button>
+    </div>
+    <p class="subnote">第一条编译图形界面版（<span class="mono">-municode</span> 使 <span class="mono">wWinMain</span> 生效），第二条编译数据层自测程序；加上 <span class="mono">-DUSE_AVL=0</span> 可得到普通 BST 对比版。</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="pager">
+      <a href="topo.html"><div class="dir">← PREV</div><div class="name">拓扑排序 · 关键路径可视化</div></a>
+      <a class="right" href="../index.html#projects"><div class="dir">ALL →</div><div class="name">返回项目列表</div></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© <span data-year>2026</span> 数据结构课程设计 · 个人作品集</div>
+    <div><a href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub 仓库</a></div>
+  </div>
+</footer>
+
+<script>
+window.CODEVIEW_CONFIG = {
+  files: [
+    { name: 'bst.c', path: '../code/bst/bst.c', note: 'AVL 树核心实现' },
+    { name: 'bst.h', path: '../code/bst/bst.h', note: '树结构对外接口' },
+    { name: 'storage.c', path: '../code/bst/storage.c', note: '文件持久化与借阅记录' },
+    { name: 'storage.h', path: '../code/bst/storage.h', note: '持久化接口' },
+    { name: 'gui.c', path: '../code/bst/gui.c', note: 'Win32 GDI 界面与树形绘制' },
+    { name: 'test_core.c', path: '../code/bst/test_core.c', note: '数据层自动化自测' }
+  ]
+};
+</script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/code-viewer.js"></script>
+</body>
+</html>

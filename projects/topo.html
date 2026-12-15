@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拓扑排序与关键路径可视化 · 项目详情</title>
+<meta name="description" content="纯 C 实现的 AOV/AOE 网拓扑排序与关键路径可视化演示系统，邻接表存储、Kahn 算法、ve/vl 递推与关键活动判定。">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='32' y='44' font-size='34' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-section="projects">
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">{ }</span>
+      <span>个人作品集</span>
+      <small>数据结构课程设计</small>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" data-nav="home">首页</a>
+      <a href="../index.html#projects" data-nav="projects">项目</a>
+      <a href="../index.html#stack">技术栈</a>
+      <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="project-hero">
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="../index.html">首页</a><span class="sep">/</span>
+      <a href="../index.html#projects">项目</a><span class="sep">/</span>
+      <span>拓扑排序 · 关键路径可视化</span>
+    </div>
+    <span class="badge badge-green">图算法</span>
+    <h1>拓扑排序 · 关键路径可视化</h1>
+    <p class="lede">
+      把 AOV/AOE 网的拓扑排序与关键路径计算做成可演示的动画：邻接表存图，Kahn 算法逐步出队，正向推 <span class="mono">ve</span>、逆向推 <span class="mono">vl</span>，
+      关键活动用红色粗箭头标出，每一步都能单步讲解。
+    </p>
+    <div class="meta-table">
+      <div><div class="k">Role</div><div class="v">独立完成<br>算法 · 绘图 · 交互</div></div>
+      <div><div class="k">Stack</div><div class="v">C11 · Win32 API · GDI</div></div>
+      <div><div class="k">Scale</div><div class="v">3,229 行 / 2 个版本</div></div>
+      <div><div class="k">Term</div><div class="v">2026 秋 · 课程设计</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2 class="title">项目简介</h2>
+    <div class="prose" style="margin-top:18px">
+      <p>
+        项目分两个版本、共用一套算法思路：<strong>控制台版</strong>（<code class="mono">topo_critical_path.c</code>）用彩色字符逐行打印拓扑过程与入度表，跨平台可编译；
+        <strong>图形版</strong>（<code class="mono">topo_gui.c</code>）用 Win32 + GDI 画出结点与带权活动边，支持拖拽、缩放与自动分层排布。
+      </p>
+      <p>
+        图用<strong>邻接表</strong>存储（<code class="mono">head[] / eNext[] / eTo[] / eW[]</code>），插入边用头插法做到 O(1)；
+        拓扑排序用 <strong>Kahn 算法</strong>：入度为 0 的顶点先入队，出队时把它指向的顶点入度减 1，减到 0 再入队。
+        若最终出队顶点数少于 n，说明图中有环，程序会标红环路并给出提示。
+      </p>
+      <p>
+        在拓扑序列上正向递推事件最早发生时间 <code class="mono">ve[v] = max(ve[v], ve[u] + w)</code>，
+        再沿逆拓扑序列反向递推最迟发生时间 <code class="mono">vl[u] = min(vl[u], vl[v] − w)</code>；
+        活动的 <code class="mono">e = ve[起点]</code>、<code class="mono">l = vl[终点] − 工期</code>，
+        <strong>余量 l − e 为 0 的活动即关键活动</strong>，由关键活动构成的子图做 DFS 枚举出全部关键路径。
+      </p>
+      <p class="note">整体复杂度 O(n + e)，n ≤ 60、e ≤ 400；界面在演示时同时高亮“当前处理结点”“已就绪结点”和关键路径，答辩可以一步一步讲清楚每个参数是怎么推出来的。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Screens</p>
+    <h2 class="title">界面预览</h2>
+    <div class="shots" style="margin-top:22px">
+      <figure class="shot">
+        <a href="../assets/img/topo-input.jpg" target="_blank"><img src="../assets/img/topo-input.jpg" alt="自定义数据输入"></a>
+        <figcaption><b>数据输入</b><span>事件与活动可自行编辑</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/topo-anim.jpg" target="_blank"><img src="../assets/img/topo-anim.jpg" alt="拓扑排序动画"></a>
+        <figcaption><b>拓扑演示</b><span>结点依次变色，状态栏同步序列</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/topo-critical.jpg" target="_blank"><img src="../assets/img/topo-critical.jpg" alt="关键路径高亮"></a>
+        <figcaption><b>关键路径高亮</b><span>关键活动红色粗箭头</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="../assets/img/topo-table.jpg" target="_blank"><img src="../assets/img/topo-table.jpg" alt="事件时间参数表"></a>
+        <figcaption><b>参数表</b><span>ve / vl / 是否关键一栏可查</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2 class="title">功能与实现</h2>
+    <div class="features" style="margin-top:22px">
+      <div class="feature">
+        <div class="num">01</div>
+        <h4>自定义建图</h4>
+        <p>手动输入事件数与活动（起点、终点、工期），也可一键载入 9 事件 / 11 活动的内置样例。</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h4>拓扑动画</h4>
+        <p>按可调速度自动演示，或空格 / 单步推进；状态栏实时显示当前拓扑序列与入度变化。</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h4>关键路径</h4>
+        <p>计算 ve / vl 后重绘：关键事件红框、关键活动红色粗箭头，右侧列出全部关键路径及总工期。</p>
+      </div>
+      <div class="feature">
+        <div class="num">04</div>
+        <h4>环路检测</h4>
+        <p>出队数量不足即判定存在环，标出环路结点，避免对非 AOV 图给出错误的拓扑序列。</p>
+      </div>
+      <div class="feature">
+        <div class="num">05</div>
+        <h4>导出</h4>
+        <p>一键导出参数报告（文本）与当前画布图片（PNG），可直接贴进课程设计报告。</p>
+      </div>
+      <div class="feature">
+        <div class="num">06</div>
+        <h4>自适应画布</h4>
+        <p>结点按拓扑层次自动排布，支持拖拽、滚轮缩放、窗口拉伸，小窗口下依然不重叠。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Algorithms</p>
+    <h2 class="title">数据结构与算法</h2>
+    <table class="algo-table" style="margin-top:22px">
+      <thead>
+        <tr><th>结构 / 算法</th><th>作用</th><th>复杂度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="struct">邻接表 + 入度数组</td><td>存储 AOV/AOE 网，头插法加边，保留每条活动的工期</td><td class="cx">建图 O(n + e)</td></tr>
+        <tr><td class="struct">队列（Kahn）</td><td>入度 0 入队，出队后消去其出边；出队数 &lt; n 判定有环</td><td class="cx">O(n + e)</td></tr>
+        <tr><td class="struct">ve 正向递推</td><td>沿拓扑序列求每个事件的最早发生时间，汇点即总工期</td><td class="cx">O(e)</td></tr>
+        <tr><td class="struct">vl 逆向递推</td><td>沿逆拓扑序列求最迟发生时间，初值取工程总工期</td><td class="cx">O(e)</td></tr>
+        <tr><td class="struct">余量判定</td><td>l − e = 0 的活动为关键活动，其端点即关键事件</td><td class="cx">O(e)</td></tr>
+        <tr><td class="struct">DFS 枚举</td><td>在关键活动子图上枚举全部关键路径，最多输出 20 条</td><td class="cx">O(n + e)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-sm" id="source">
+  <div class="wrap">
+    <p class="eyebrow">Source Code</p>
+    <h2 class="title">源代码</h2>
+    <p class="section-desc">图形版与控制台版共两个源文件，切换标签即可阅读。</p>
+
+    <div class="viewer" style="margin-top:22px">
+      <div class="viewer-bar">
+        <div class="tabs" id="tabs"></div>
+        <div class="viewer-actions">
+          <span class="loc" id="loc"></span>
+          <button type="button" id="copy-code">复制</button>
+          <a id="download" href="#" download>下载</a>
+          <a id="github-file" href="https://github.com/Eternity-gu/resume/blob/main/code/topo/topo_gui.c" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="code-shell">
+        <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+        <pre class="code"><code id="code">正在读取源代码…</code></pre>
+      </div>
+    </div>
+    <p class="viewer-note">
+      相关文档：<a class="link-quiet" href="https://github.com/Eternity-gu/resume/blob/main/code/topo/README.md" target="_blank" rel="noopener">使用说明（交互、快捷键、算法要点）↗</a>
+    </p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Build</p>
+    <h2 class="title">编译与运行</h2>
+    <div class="cmd" style="margin-top:22px">
+      <code>gcc -std=c11 -O2 -mwindows topo_gui.c -o topo_gui.exe -lgdi32 -luser32 -lcomctl32 -lcomdlg32</code>
+      <button type="button" data-copy="gcc -std=c11 -O2 -mwindows topo_gui.c -o topo_gui.exe -lgdi32 -luser32 -lcomctl32 -lcomdlg32">复制</button>
+    </div>
+    <div class="cmd" style="margin-top:10px">
+      <code>gcc -std=c11 -O2 topo_critical_path.c -o topo_critical_path.exe</code>
+      <button type="button" data-copy="gcc -std=c11 -O2 topo_critical_path.c -o topo_critical_path.exe">复制</button>
+    </div>
+    <p class="subnote">第一条为图形版（需 <span class="mono">-mwindows</span> 生成无控制台窗口的 GUI 程序），第二条为控制台版；控制台版在 Linux 下用 gcc 直接编译即可运行。</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="pager">
+      <a href="todo.html"><div class="dir">← PREV</div><div class="name">简易待办任务管理器</div></a>
+      <a class="right" href="bst.html"><div class="dir">NEXT →</div><div class="name">书籍借阅管理系统（AVL）</div></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© <span data-year>2026</span> 数据结构课程设计 · 个人作品集</div>
+    <div><a href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub 仓库</a></div>
+  </div>
+</footer>
+
+<script>
+window.CODEVIEW_CONFIG = {
+  files: [
+    { name: 'topo_gui.c', path: '../code/topo/topo_gui.c', note: '图形版：GDI 绘图与交互' },
+    { name: 'topo_critical_path.c', path: '../code/topo/topo_critical_path.c', note: '控制台版：跨平台算法演示' }
+  ]
+};
+</script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/code-viewer.js"></script>
+</body>
+</html>

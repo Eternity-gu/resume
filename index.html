@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人作品集 · 数据结构课程设计</title>
+<meta name="description" content="数据结构课程设计作品集：基于堆与双向链表的待办任务管理器、拓扑排序与关键路径可视化系统、AVL 平衡树书籍借阅管理系统。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314161a'/><text x='32' y='44' font-size='34' font-family='monospace' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body data-section="home">
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">{ }</span>
+      <span>个人作品集</span>
+      <small>数据结构课程设计</small>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="#projects" data-nav="projects">项目</a>
+      <a href="#stack">技术栈</a>
+      <a href="#more">待补充</a>
+      <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Data Structures · Course Design Portfolio</p>
+    <h1 class="hero-title">
+      <span class="name-slot">姓名</span>
+      <span class="todo-pill">待补充</span>
+    </h1>
+    <p class="hero-lede">
+      三套全部用 <b>纯 C</b> 手写的数据结构系统：用<b>双向链表 + 哈希表 + 大顶堆</b>驱动的待办任务管理器，
+      <b>AOV/AOE 网</b>上的拓扑排序与关键路径可视化演示，以及以<b> AVL 平衡二叉搜索树</b>为底座的书籍借阅管理系统。
+      每一套都从零实现了数据结构、算法与图形界面，源码全部公开。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">浏览三个项目 <span class="arrow">↓</span></a>
+      <a class="btn btn-ghost" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">查看源代码仓库 <span class="arrow">↗</span></a>
+    </div>
+    <ul class="hero-facts">
+      <li><div class="k">Projects</div><div class="v">3 <small>个课程设计</small></div></li>
+      <li><div class="k">Source Files</div><div class="v">9 <small>个源文件</small></div></li>
+      <li><div class="k">Lines of C</div><div class="v">9,861 <small>行</small></div></li>
+      <li><div class="k">Language</div><div class="v">C99 <small>纯 C · 无 C++</small></div></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Selected Works</p>
+        <h2 class="title">项目作品</h2>
+        <p class="section-desc">三个项目都由本人独立完成数据结构设计、核心算法与界面实现，可点进详情页直接阅读完整源代码。</p>
+      </div>
+    </div>
+
+    <!-- 答辩项目 -->
+    <article class="project-featured reveal">
+      <div class="thumb">
+        <img src="assets/img/todo-list.jpg" alt="待办任务管理器主界面截图" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-top">
+          <span class="project-index">01</span>
+          <span class="badge badge-gold">答辩项目</span>
+          <span class="badge badge-blue">桌面应用</span>
+        </div>
+        <h3>简易待办任务管理器</h3>
+        <p>
+          纯 C + Win32 API 全自绘的桌面任务管理程序。用双向链表保存全量任务、哈希表做 ID 常数级定位、
+          大顶堆维护紧急度排序，三套结构各司其职又互不复制数据；配 KMP 搜索、父子任务与折叠动画、
+          四种条件组合筛选、浅色 / 深色双主题。
+        </p>
+        <ul class="tags">
+          <li>双向链表</li><li>哈希表</li><li>大顶堆</li><li>KMP</li><li>Win32 GDI</li><li>3,854 行</li>
+        </ul>
+        <div class="project-links">
+          <a class="link-arrow" href="projects/todo.html">项目详情 <span class="arrow">→</span></a>
+          <a class="link-quiet" href="projects/todo.html#source">阅读源代码</a>
+          <a class="link-quiet" href="https://github.com/Eternity-gu/resume/blob/main/code/todo/todo_pro.c" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="project-grid">
+      <article class="project-card reveal">
+        <div class="thumb"><img src="assets/img/topo-critical.jpg" alt="拓扑排序与关键路径可视化截图" loading="lazy"></div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="badge badge-green">图算法</span>
+          </div>
+          <h3>拓扑排序 · 关键路径可视化</h3>
+          <p>邻接表存储 AOV/AOE 网，Kahn 算法求拓扑序列，正向推 ve、逆向推 vl 求关键活动；支持动画演示、单步讲解、环形检测与参数表导出。</p>
+          <ul class="tags">
+            <li>邻接表</li><li>Kahn 拓扑排序</li><li>关键路径</li><li>Win32 GDI</li><li>3,229 行</li>
+          </ul>
+          <div class="project-links">
+            <a class="link-arrow" href="projects/topo.html">项目详情 <span class="arrow">→</span></a>
+            <a class="link-quiet" href="projects/topo.html#source">源代码</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="thumb"><img src="assets/img/bst-tree.jpg" alt="AVL 平衡树书籍借阅管理系统截图" loading="lazy"></div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-index">03</span>
+            <span class="badge badge-blue">树结构</span>
+          </div>
+          <h3>书籍借阅管理系统</h3>
+          <p>以 AVL 平衡二叉搜索树组织馆藏，四种旋转维持平衡；带文件持久化、借还业务、树形可视化与数据层自测，查找稳定在 O(log n)。</p>
+          <ul class="tags">
+            <li>AVL 树</li><li>四种旋转</li><li>中序遍历</li><li>文件持久化</li><li>2,778 行</li>
+          </ul>
+          <div class="project-links">
+            <a class="link-arrow" href="projects/bst.html">项目详情 <span class="arrow">→</span></a>
+            <a class="link-quiet" href="projects/bst.html#source">源代码</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Tech Stack</p>
+        <h2 class="title">技术栈</h2>
+        <p class="section-desc">全部项目不依赖任何第三方图形库或框架，只用标准库与系统 API。</p>
+      </div>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-item">
+        <div class="k">Language</div>
+        <div class="v">C99</div>
+        <div class="d">纯 C 编写，不使用 C++ 语法与第三方库</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">GUI</div>
+        <div class="v">Win32 API + GDI</div>
+        <div class="d">窗口、控件与全部界面元素自绘，支持高 DPI 与拉伸自适应</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Data Structures</div>
+        <div class="v">链表 · 哈希 · 堆 · 树 · 图</div>
+        <div class="d">双向链表、散列表、大顶堆、AVL 树、邻接表与栈队列</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Algorithms</div>
+        <div class="v">KMP · 拓扑排序 · 关键路径</div>
+        <div class="d">字符串匹配、Kahn 拓扑排序、ve/vl 递推与关键活动判定</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="todo-block reveal">
+      <div>
+        <h3>简历信息待补充</h3>
+        <p>按计划先完成项目展示与网址部署，以下内容已留好位置，后续直接补进首页即可。</p>
+      </div>
+      <div class="chips">
+        <span>姓名</span><span>班级 · 学号</span><span>奖项荣誉</span><span>技能与自我评价</span><span>联系方式</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© <span data-year>2026</span> 数据结构课程设计 · 个人作品集</div>
+    <div>
+      <a href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub 仓库</a>
+      &nbsp;·&nbsp;
+      <a href="projects/todo.html">答辩项目</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
