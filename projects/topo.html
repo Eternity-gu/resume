@@ -20,7 +20,6 @@
     <div class="nav-links">
       <a href="../index.html" data-nav="home">首页</a>
       <a href="../index.html#projects" data-nav="projects">项目</a>
-      <a href="../index.html#stack">技术栈</a>
       <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -71,6 +70,35 @@
         <strong>余量 l − e 为 0 的活动即关键活动</strong>，由关键活动构成的子图做 DFS 枚举出全部关键路径。
       </p>
       <p class="note">整体复杂度 O(n + e)，n ≤ 60、e ≤ 400；界面在演示时同时高亮“当前处理结点”“已就绪结点”和关键路径，答辩可以一步一步讲清楚每个参数是怎么推出来的。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Tech Stack</p>
+    <h2 class="title">技术栈</h2>
+    <div class="stack-grid" style="margin-top:22px">
+      <div class="stack-item">
+        <div class="k">Language</div>
+        <div class="v">C11</div>
+        <div class="d">一份算法两套呈现：控制台版跨平台可编译，图形版走 Windows 原生 API</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">GUI</div>
+        <div class="v">Win32 API + GDI</div>
+        <div class="d">画布自绘结点与带权活动边，支持拖拽、滚轮缩放与按拓扑层次自动排布</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Data Structures</div>
+        <div class="v">邻接表 · 队列 · 栈</div>
+        <div class="d">head / eNext / eTo / eW 头插建图，Kahn 队列存入度 0 事件，DFS 栈枚举关键路径</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Algorithms</div>
+        <div class="v">Kahn 拓扑排序 · ve/vl 递推</div>
+        <div class="d">O(n + e) 求拓扑序列与事件时间参数，余量为 0 判定关键活动，环形检测保护错误输入</div>
+      </div>
     </div>
   </div>
 </section>

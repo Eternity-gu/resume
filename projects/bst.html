@@ -20,7 +20,6 @@
     <div class="nav-links">
       <a href="../index.html" data-nav="home">首页</a>
       <a href="../index.html#projects" data-nav="projects">项目</a>
-      <a href="../index.html#stack">技术栈</a>
       <a class="nav-cta" href="https://github.com/Eternity-gu/resume" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -70,6 +69,35 @@
         悬停结点可以高亮对应书本、点击可以回填到右侧表单；状态栏实时显示结点数、树高与累计旋转次数——旋转到底有没有发生、树有没有变矮，一目了然。
       </p>
       <p class="note">同一份源码用 <span class="mono">-DUSE_AVL=0</span> 可以编译出普通 BST 版本，用来对比树高与查找比较次数，报告里的实验数据就来自这两个版本的对照。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Tech Stack</p>
+    <h2 class="title">技术栈</h2>
+    <div class="stack-grid" style="margin-top:22px">
+      <div class="stack-item">
+        <div class="k">Language</div>
+        <div class="v">C11</div>
+        <div class="d">数据层 / 持久化层 / 界面层分文件编译，<span class="mono">-DUSE_AVL=0</span> 可切出普通 BST 对照版本</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">GUI</div>
+        <div class="v">Win32 API + GDI</div>
+        <div class="d">树形视图按层递归计算坐标绘制结点与连线，悬停高亮、点击回填表单</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Data Structures</div>
+        <div class="v">AVL 平衡二叉搜索树</div>
+        <div class="d">结点自带 height，回溯路径刷新高度并计算平衡因子，另配文件存储与借阅记录表</div>
+      </div>
+      <div class="stack-item">
+        <div class="k">Algorithms</div>
+        <div class="v">四种旋转 · 中序遍历</div>
+        <div class="d">LL / RR 单旋与 LR / RL 双旋维持平衡，删除后再平衡，查找与增删稳定在 O(log n)</div>
+      </div>
     </div>
   </div>
 </section>
